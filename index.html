@@ -484,3 +484,57 @@ function gapDays(){if(state.type==="platelet")return 14;if(state.type==="plasma"
 function renderCalc(){
   $$("#typeChips .chip").forEach(function(c){c.classList.toggle("sel",c.dataset.id===state.type)});
   $$("#sexChips .chip").forEach(function(c){c.classList.toggle("sel",c.dataset.id===state.sex)});
+  $("#lastDate").value=state.last||"";
+  var gap=gapDays(),last=parseISO(state.last);
+  $("#gapNote").textContent=state.type==="whole"
+    ?"Whole blood: "+gap+" days between donations ("+(state.sex==="female"?"women":"men")+" in India). Your iron stores need that time to refill."
+    :state.type==="platelet"?"Platelets: usually at least 14 days between donations, and centres cap how many times a year you give. Your centre will confirm."
+    :"Plasma: commonly 28 days between donations. Rules vary by centre and machine, so confirm when you book.";
+  if(!last){$("#ringBig").textContent="—";$("#ringSmall").textContent="pick your last date";$("#nextDate").textContent="";$("#nextMsg").textContent="";return}
+  var next=new Date(last.getTime()+gap*DAY),t=today();
+  var left=Math.round((next-t)/DAY),done=Math.min(gap,Math.max(0,Math.round((t-last)/DAY)));
+  var frac=gap?done/gap:1;
+  $("#ringArc").style.strokeDashoffset=String(578*(1-frac));
+  if(left<=0){
+    $("#ringBig").textContent="Ready";
+    $("#ringSmall").textContent="your safe gap is complete";
+    $("#nextDate").textContent="You could donate since "+fmt(next);
+    $("#nextMsg").textContent="That was "+Math.abs(left)+(Math.abs(left)===1?" day":" days")+" ago. Book a camp, eat well, and carry a photo ID.";
+  }else{
+    $("#ringBig").textContent=left+(left===1?" day":" days");
+    $("#ringSmall").textContent="until you can give again";
+    $("#nextDate").textContent="Next safe date: "+fmt(next);
+    $("#nextMsg").textContent="You are "+done+" of "+gap+" days through your recovery gap. Iron-rich food now makes the next donation easier.";
+  }
+  $("#statNext").textContent=left<=0?"Ready":left+" days";
+}
+$("#lastDate").addEventListener("change",function(){state.last=this.value;save();renderCalc()});
+$$("#typeChips .chip").forEach(function(c){c.addEventListener("click",function(){state.type=c.dataset.id;save();renderCalc()})});
+$$("#sexChips .chip").forEach(function(c){c.addEventListener("click",function(){state.sex=c.dataset.id;save();renderCalc()})});
+
+/* ---------- diary ---------- */
+function sortedDiary(){return state.diary.slice().sort(function(a,b){return b.date<a.date?-1:1})}
+function renderDiary(){
+  var list=sortedDiary(),n=list.length;
+  $("#dUnits").textContent=n;
+  $("#dLives").textContent="up to "+(n*3);
+  $("#statUnits").textContent=n;
+  $("#statLives").textContent="up to "+(n*3);
+  if(n){var last=parseISO(list[0].date);$("#dLast").textContent=Math.max(0,Math.round((today()-last)/DAY))}else{$("#dLast").textContent="—"}
+  var box=$("#diaryList");box.innerHTML="";
+  if(!n){box.innerHTML="<div class='empty'><b>No donations logged yet.</b><br>Your first unit is the hardest to start and the easiest to repeat. Add it here after you give.</div>";return}
+  list.forEach(function(e){
+    var idx=state.diary.indexOf(e);
+    var row=document.createElement("div");row.className="entry";
+    row.innerHTML="<div class='bag'>"+(e.type==="Whole blood"?"350 ml":e.type==="Platelets"?"PLT":"PLS")+"</div><div><b>"+e.type+" · "+fmt(parseISO(e.date))+"</b><small>"+(e.place||"Place not noted")+(e.sample?" · sample entry":"")+"</small></div>";
+    var del=document.createElement("button");del.type="button";del.className="del";del.textContent="×";del.title="Delete this entry";del.setAttribute("aria-label","Delete entry");
+    del.addEventListener("click",function(){state.diary.splice(idx,1);save();renderDiary();toast("Entry deleted")});
+    row.appendChild(del);box.appendChild(row);
+  });
+}
+$("#logDate").value=iso(today());
+$("#logAdd").addEventListener("click",function(){
+  var d=$("#logDate").value;
+  if(!d){toast("Pick the donation date first");return}
+  if(parseISO(d)>today()){toast("That date is in the future");return}
+  state.diary.push({date:d,type:$("#logType").value,place:$("#logPlace").value.trim(),sample:false});
