@@ -214,3 +214,57 @@ footer{max-width:1180px;margin:auto;padding:10px 20px 60px;color:var(--muted);fo
 <a href="#dayof" id="rail5"><span class="n">5</span><span>Day-of guide<small>Before, during, after</small></span></a>
 </aside>
 <main>
+<section class="card" id="ready">
+<div class="kicker">Step 1 · Eligibility check</div>
+<h2>Am I ready to donate today?</h2>
+<p class="helper">These are the same things a blood bank asks before you donate. Answer honestly — the final check (including your haemoglobin) always happens at the centre.</p>
+<div class="wiz">
+<div class="dots" id="qDots"></div>
+<div id="qCount">Question 1 of 8</div>
+<div id="qText" class="serif"></div>
+<p id="qHelp"></p>
+<div class="opts" id="qOpts"></div>
+<div class="wiznav"><button class="btn soft small" id="qBack" type="button">Back</button><button class="btn soft small" id="qRestart" type="button">Start again</button></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="card" id="group">
+<div class="kicker">Step 2 · Blood groups</div>
+<h2>Who can your blood help?</h2>
+<p class="helper">Tap your blood group. This shows red-cell matching — the part used most in emergencies. Plasma matching works the other way round, and the blood bank always cross-matches before use.</p>
+<div class="groups" id="groupBtns"></div>
+<div class="split">
+<div class="panel"><h3>You can give to</h3><p id="giveText"></p><div class="pills" id="givePills"></div></div>
+<div class="panel"><h3>You can receive from</h3><p id="recvText"></p><div class="pills" id="recvPills"></div></div>
+</div>
+<div class="note" id="groupNote"></div>
+</section>
+
+<section class="card" id="next">
+<div class="kicker">Step 3 · Safe gap calculator</div>
+<h2>When can I give again?</h2>
+<p class="helper">Your body needs time to rebuild. In India the usual gap after whole blood is 3 months for men and 4 months for women. Platelets can be given much more often.</p>
+<div class="calcgrid">
+<div>
+<label class="lab" for="lastDate">Date of last donation</label>
+<input type="date" id="lastDate">
+<label class="lab">What did you give?</label>
+<div class="chips" id="typeChips">
+<button class="chip sel" type="button" data-id="whole">Whole blood</button>
+<button class="chip" type="button" data-id="platelet">Platelets</button>
+<button class="chip" type="button" data-id="plasma">Plasma</button>
+</div>
+<label class="lab">For whole blood, the gap depends on</label>
+<div class="chips" id="sexChips">
+<button class="chip sel" type="button" data-id="male">Men · 90 days</button>
+<button class="chip" type="button" data-id="female">Women · 120 days</button>
+</div>
+<p class="note" id="gapNote"></p>
+</div>
+<div class="ringwrap">
+<div class="ring">
+<svg width="210" height="210" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" fill="none" stroke="#f3e7d3" stroke-width="16"/><circle id="ringArc" cx="105" cy="105" r="92" fill="none" stroke="#b3271e" stroke-width="16" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="0"/></svg>
+<div class="mid"><b id="ringBig">Ready</b><span id="ringSmall">your safe gap is complete</span></div>
+</div>
+<div id="nextDate"></div>
