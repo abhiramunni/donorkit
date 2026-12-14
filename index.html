@@ -376,3 +376,57 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   $("#skipIntro").addEventListener("click",close);
   $("#intro").addEventListener("click",function(e){if(e.target.id!=="skipIntro")close()});
 })();
+
+/* ---------- coach ---------- */
+var coachStep=0;
+var COACH=[["Eight questions, one honest answer","Step 1 walks you through the same checks a blood bank does — age, weight, last donation, recent illness and more."],
+["Your group, your superpower","Step 2 shows exactly who your blood can help. O negative donors can help everyone; AB positive patients can receive from everyone."],
+["Never miss your window","Steps 3 and 4 track your safe gap and every unit you have given, so you know the day you can give again."]];
+function showCoach(){coachStep=0;renderCoach();$("#coach").classList.add("show")}
+function renderCoach(){$("#coachCount").textContent="Quick tour · "+(coachStep+1)+" of 3";$("#coachTitle").textContent=COACH[coachStep][0];$("#coachBody").textContent=COACH[coachStep][1];$("#coachNext").textContent=coachStep===2?"Start checking":"Next"}
+$("#coachNext").addEventListener("click",function(){if(coachStep<2){coachStep++;renderCoach()}else{$("#coach").classList.remove("show")}});
+$("#coachSkip").addEventListener("click",function(){$("#coach").classList.remove("show")});
+
+/* ---------- eligibility wizard ---------- */
+var QUESTIONS=[
+ {q:"How old are you?",help:"In India, blood donors are usually 18 to 65 years old.",opts:[
+   {t:"Under 18",s:"Not yet — but your day will come",flag:"hard",reason:"You need to be at least 18 to donate blood in India. The good news: you can still help by bringing an eligible friend or family member to a camp."},
+   {t:"18 to 65",s:"The usual donor age range"},
+   {t:"Over 65",s:"Some centres accept with a doctor's OK",flag:"soft",reason:"Over 65, most centres ask for a doctor's clearance first. Call the blood bank before you go so there are no surprises."}]},
+ {q:"Do you weigh at least 45 kg?",help:"A standard unit is 350 ml. The weight rule keeps the donation a safe share of your total blood.",opts:[
+   {t:"Yes, 45 kg or more"},
+   {t:"Under 45 kg",flag:"hard",reason:"Under 45 kg, a full unit is too large a share of your blood volume. Eat well, and check again once you cross 45 kg."},
+   {t:"Not sure",s:"They will weigh you at the centre",flag:"soft",reason:"No problem — the centre will weigh you. If you are close to 45 kg, have a good meal before you go."}]},
+ {q:"When did you last give whole blood?",help:"Men wait 3 months and women wait 4 months between whole-blood donations.",opts:[
+   {t:"Never — this is my first time",s:"Welcome aboard"},
+   {t:"More than 4 months ago"},
+   {t:"Between 3 and 4 months ago",s:"Fine for men; women wait a little longer",flag:"soft",reason:"If you are a woman, the usual gap is 4 months — you may need to wait a few more weeks. Men are generally fine at 3 months. Step 3 below gives your exact date."},
+   {t:"Under 3 months ago",flag:"hard",reason:"Your body is still rebuilding red cells from your last donation. Use the calculator in Step 3 to find your exact next date."}]},
+ {q:"Any fever, cold, or antibiotics in the last 14 days?",help:"Even a small infection can pass through blood, so centres wait until you are fully well.",opts:[
+   {t:"No, I have been well"},
+   {t:"Yes, recently",flag:"hard",reason:"Wait until you have been fully well — and off antibiotics — for about 14 days. Rest, recover, then donate."}]},
+ {q:"Tattoo or piercing in the last 6 months?",help:"Fresh tattoos and piercings carry a small infection risk until fully healed.",opts:[
+   {t:"No"},
+   {t:"Yes, within 6 months",flag:"hard",reason:"Most centres ask you to wait 6 months after a tattoo or piercing (a few ask for 12). Check with your centre for their exact rule."}]},
+ {q:"Have you had alcohol in the last 24 hours?",help:"Alcohol thins your blood a little and raises the chance of feeling faint.",opts:[
+   {t:"No"},
+   {t:"Yes",flag:"hard",reason:"Give it a day. Donate tomorrow, well hydrated, and you will feel much better for it."}]},
+ {q:"Have you slept well and eaten today?",help:"Donating on an empty stomach is the number one reason people feel dizzy.",opts:[
+   {t:"Yes, slept well and eaten"},
+   {t:"Not really",flag:"soft",reason:"Have a proper meal and a big glass of water first, and avoid donating first thing on an empty stomach. That one habit prevents most fainting."}]},
+ {q:"Are you pregnant, breastfeeding, or recently delivered?",help:"Your body is already sharing its iron and energy — donation can wait.",opts:[
+   {t:"No / not applicable"},
+   {t:"Yes",flag:"hard",reason:"Donation is paused during pregnancy and for a while after delivery and while breastfeeding. Ask your doctor when you can start again — commonly 6 to 12 months after delivery."}]}
+];
+var answers=new Array(QUESTIONS.length).fill(-1),qIdx=0;
+function renderDots(){var d=$("#qDots");d.innerHTML="";QUESTIONS.forEach(function(_,i){var el=document.createElement("i");if(answers[i]>=0||i===qIdx)el.className="on";d.appendChild(el)})}
+function renderQ(){
+  var q=QUESTIONS[qIdx];
+  $("#qCount").textContent="Question "+(qIdx+1)+" of "+QUESTIONS.length;
+  $("#qText").textContent=q.q;$("#qHelp").textContent=q.help;
+  $("#qBack").style.visibility=qIdx===0?"hidden":"visible";
+  var box=$("#qOpts");box.innerHTML="";
+  q.opts.forEach(function(o,i){
+    var b=document.createElement("button");b.type="button";b.className="opt"+(answers[qIdx]===i?" sel":"");
+    b.innerHTML="<span>"+o.t+(o.s?"<small>"+o.s+"</small>":"")+"</span><span aria-hidden='true'>&rarr;</span>";
+    b.addEventListener("click",function(){answers[qIdx]=i;if(qIdx<QUESTIONS.length-1){qIdx++;renderQ()}else{renderQ();showVerdict()}});
