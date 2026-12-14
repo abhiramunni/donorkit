@@ -322,3 +322,57 @@ footer{max-width:1180px;margin:auto;padding:10px 20px 60px;color:var(--muted);fo
 <div id="guideList"></div>
 <div class="cta" style="margin-top:18px"><button class="btn soft small" id="eraseAll" type="button">Erase everything on this device</button></div>
 </section>
+</main>
+</div>
+
+<footer>
+<div class="footcard">
+<div><h3>Someone near you needs blood today.</h3><p>Find a licensed blood bank or camp near you on the national portal, and carry a photo ID.</p></div>
+<a class="btn" href="https://www.eraktkosh.in" target="_blank" rel="noopener">e-RaktKosh blood bank search</a>
+</div>
+<p style="margin-top:18px">DonorKit is a friendly planning helper, not medical advice. Eligibility rules vary a little between centres — the blood bank makes the final call after checking your haemoglobin, pulse, blood pressure and history. Your diary and answers are stored only in this browser (localStorage); nothing is sent anywhere.</p>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour"><div class="coachcard">
+<div class="kicker" id="coachCount">Quick tour · 1 of 3</div>
+<h3 id="coachTitle"></h3><p id="coachBody"></p>
+<div class="coachnav"><button class="btn soft small" id="coachSkip" type="button">Skip tour</button><button class="btn small" id="coachNext" type="button">Next</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.from(document.querySelectorAll(s))};
+var DAY=86400000;
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function fmt(d){return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseISO(v){if(!v)return null;var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+
+/* ---------- state ---------- */
+var KEY="donorkit_v1";
+function seed(){
+  var t=today();
+  return {seen:false,group:"O+",type:"whole",sex:"male",last:iso(new Date(t-110*DAY)),
+    diary:[{date:iso(new Date(t-200*DAY)),type:"Whole blood",place:"College camp, Kozhikode",sample:true},
+           {date:iso(new Date(t-110*DAY)),type:"Whole blood",place:"Blood bank, Bengaluru",sample:true}],
+    checks:{},mythBest:0};
+}
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){state=seed()}
+if(!state.diary)state=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ---------- intro ---------- */
+(function(){
+  var title="DonorKit",box=$("#introTitle");
+  title.split("").forEach(function(c,i){var s=document.createElement("span");s.textContent=c;s.style.animationDelay=(i*0.07)+"s";box.appendChild(s)});
+  var returning=!!state.seen,total=returning?900:3600,start=Date.now();
+  var tick=setInterval(function(){var p=Math.min(100,(Date.now()-start)/total*100);$("#introBar").style.width=p+"%";if(p>=100)close()},60);
+  function close(){clearInterval(tick);$("#intro").classList.add("gone");if(!returning)setTimeout(showCoach,450);state.seen=true;save()}
+  $("#skipIntro").addEventListener("click",close);
+  $("#intro").addEventListener("click",function(e){if(e.target.id!=="skipIntro")close()});
+})();
