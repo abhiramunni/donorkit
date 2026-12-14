@@ -1,0 +1,14 @@
+DonorKit — file manifest
+
+ 49894 index.html
+  2858 README.md
+ 59768 donorkit-hero.webp
+106936 donorkit-flatlay.webp
+   251 favicon.svg
+   390 404.html
+    23 robots.txt
+  1069 LICENSE
+    16 .gitignore
+221205 total
+
+QA: 60/60 jsdom assertions, node --check OK
