@@ -430,3 +430,57 @@ function renderQ(){
     var b=document.createElement("button");b.type="button";b.className="opt"+(answers[qIdx]===i?" sel":"");
     b.innerHTML="<span>"+o.t+(o.s?"<small>"+o.s+"</small>":"")+"</span><span aria-hidden='true'>&rarr;</span>";
     b.addEventListener("click",function(){answers[qIdx]=i;if(qIdx<QUESTIONS.length-1){qIdx++;renderQ()}else{renderQ();showVerdict()}});
+    box.appendChild(b);
+  });
+  renderDots();
+}
+function showVerdict(){
+  var hard=[],soft=[];
+  QUESTIONS.forEach(function(q,i){var o=q.opts[answers[i]];if(!o||!o.flag)return;if(o.flag==="hard")hard.push(o.reason);else soft.push(o.reason)});
+  var v=$("#verdict");v.className="verdict show "+(hard.length?"wait":soft.length?"almost":"ready");
+  var html="";
+  if(hard.length){html="<h3>Not today — and that is okay</h3><p>One or more answers say your body needs a little more time. Waiting keeps both you and the patient safe.</p><ul>"+hard.concat(soft).map(function(r){return "<li>"+r+"</li>"}).join("")+"</ul>"}
+  else if(soft.length){html="<h3>Almost ready</h3><p>Nothing here stops you for long. Sort these small things first, then head to a centre:</p><ul>"+soft.map(function(r){return "<li>"+r+"</li>"}).join("")+"</ul>"}
+  else{html="<h3>You look ready to donate</h3><p>Carry a photo ID, eat well, drink water, and give yourself about 45 minutes. At the centre they will check your haemoglobin (usually at least 12.5 g/dL), pulse and blood pressure — that is the final word.</p>"}
+  html+="<p style='margin-top:14px'><a class='btn small' href='#next'>Find my next safe date</a></p>";
+  v.innerHTML=html;
+  $("#rail1").classList.add("done");
+  try{v.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}
+}
+$("#qBack").addEventListener("click",function(){if(qIdx>0){qIdx--;renderQ()}});
+$("#qRestart").addEventListener("click",function(){answers.fill(-1);qIdx=0;$("#verdict").className="verdict";$("#verdict").innerHTML="";renderQ()});
+renderQ();
+
+/* ---------- blood groups ---------- */
+var GROUPS=["O-","O+","A-","A+","B-","B+","AB-","AB+"];
+var GIVE={"O-":GROUPS,"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
+var RECV={"O-":["O-"],"O+":["O-","O+"],"A-":["O-","A-"],"A+":["O-","O+","A-","A+"],"B-":["O-","B-"],"B+":["O-","O+","B-","B+"],"AB-":["O-","A-","B-","AB-"],"AB+":GROUPS};
+var GNOTE={"O-":"You are the universal red-cell donor — every emergency room wants your group, and only O- blood can be given back to you. Please donate whenever you safely can.",
+"O+":"The most common group in India, and the one hospitals ask for most. Your blood helps every positive group.",
+"A-":"A rare and precious group. Your blood is safe for A and AB patients, positive or negative.",
+"A+":"A common group with steady demand. You can help A+ and AB+ patients.",
+"B-":"A rare group in India. Your blood is safe for B and AB patients, positive or negative — camps love seeing you.",
+"B+":"Very common in India and always in demand. You can help B+ and AB+ patients.",
+"AB-":"The rarest group of all. For red cells you help AB patients; for plasma, AB donors are the universal givers.",
+"AB+":"You are the universal red-cell receiver — any group can help you. Your plasma, though, can help everyone, so plasma donation suits you especially well."};
+function renderGroups(){
+  var box=$("#groupBtns");box.innerHTML="";
+  GROUPS.forEach(function(g){
+    var b=document.createElement("button");b.type="button";b.className="gbtn"+(state.group===g?" sel":"");b.textContent=g;b.dataset.group=g;
+    b.addEventListener("click",function(){state.group=g;save();renderGroups()});
+    box.appendChild(b);
+  });
+  var give=GIVE[state.group],recv=RECV[state.group];
+  $("#giveText").textContent="Your "+state.group+" red cells are safe for "+give.length+" of the 8 groups:";
+  $("#recvText").textContent="If you ever need blood, "+recv.length+" of the 8 groups are safe for you:";
+  $("#givePills").innerHTML=give.map(function(g){return "<span class='pill hot'>"+g+"</span>"}).join("");
+  $("#recvPills").innerHTML=recv.map(function(g){return "<span class='pill'>"+g+"</span>"}).join("");
+  $("#groupNote").textContent=GNOTE[state.group];
+}
+renderGroups();
+
+/* ---------- next-date calculator ---------- */
+function gapDays(){if(state.type==="platelet")return 14;if(state.type==="plasma")return 28;return state.sex==="female"?120:90}
+function renderCalc(){
+  $$("#typeChips .chip").forEach(function(c){c.classList.toggle("sel",c.dataset.id===state.type)});
+  $$("#sexChips .chip").forEach(function(c){c.classList.toggle("sel",c.dataset.id===state.sex)});
