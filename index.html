@@ -538,3 +538,57 @@ $("#logAdd").addEventListener("click",function(){
   if(!d){toast("Pick the donation date first");return}
   if(parseISO(d)>today()){toast("That date is in the future");return}
   state.diary.push({date:d,type:$("#logType").value,place:$("#logPlace").value.trim(),sample:false});
+  state.last=d;save();renderDiary();renderCalc();
+  $("#logPlace").value="";
+  toast("Donation logged. Someone thanks you.");
+});
+$("#removeSamples").addEventListener("click",function(){
+  var before=state.diary.length;
+  state.diary=state.diary.filter(function(e){return !e.sample});
+  save();renderDiary();
+  toast(before===state.diary.length?"No sample entries left":"Sample entries removed");
+});
+$("#copySummary").addEventListener("click",function(){
+  var list=sortedDiary();
+  var lines=["My DonorKit summary","Blood group: "+state.group,"Units given: "+list.length+" (could help up to "+(list.length*3)+" people)"];
+  list.forEach(function(e){lines.push("- "+fmt(parseISO(e.date))+" · "+e.type+(e.place?" · "+e.place:""))});
+  var last=parseISO(state.last);
+  if(last)lines.push("Next safe donation: "+fmt(new Date(last.getTime()+gapDays()*DAY)));
+  var text=lines.join("\n");
+  function done(){toast("Summary copied")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — your browser blocked it")}ta.remove()}
+});
+
+/* ---------- day-of checklist ---------- */
+var CHECKS=[
+ ["Before you go",[["Eat a proper meal","Iron-rich if you can; never donate hungry"],["Drink 2 big glasses of water","Hydration prevents dizziness"],["Carry a photo ID","Aadhaar, licence or college ID"],["Sleep well the night before","Tired donors feel faint more often"]]],
+ ["At the centre",[["Answer the health questions honestly","It protects the patient, not just you"],["Haemoglobin finger-prick check","Usually needs at least 12.5 g/dL"],["Squeeze the ball, relax your arm","The donation itself takes 8–10 minutes"],["Tell staff if you feel dizzy","They see it daily and know exactly what to do"]]],
+ ["After you give",[["Rest 10–15 minutes, eat the snack","Juice and biscuits are part of the treatment"],["Keep the bandage on for a few hours","And do not lift heavy things with that arm today"],["Drink extra water for 24 hours","Skip alcohol today"],["Note your next safe date","Step 3 above does the maths for you"]]]
+];
+function renderChecks(){
+  var wrap=$("#checkCols");wrap.innerHTML="";var total=0,done=0;
+  CHECKS.forEach(function(col,ci){
+    var div=document.createElement("div");div.className="checkcol";
+    div.innerHTML="<h3>"+col[0]+"</h3>";
+    col[1].forEach(function(item,ii){
+      total++;var id=ci+"-"+ii,on=!!state.checks[id];if(on)done++;
+      var b=document.createElement("button");b.type="button";b.className="check"+(on?" on":"");b.dataset.id=id;
+      b.innerHTML="<span class='box'>"+(on?"✓":"")+"</span><span class='txt'><b>"+item[0]+"</b><small>"+item[1]+"</small></span>";
+      b.addEventListener("click",function(){state.checks[id]=!state.checks[id];save();renderChecks()});
+      div.appendChild(b);
+    });
+    wrap.appendChild(div);
+  });
+  $("#checkBar").style.width=(total?done/total*100:0)+"%";
+  $("#checkText").textContent=done+" of "+total+" done"+(done===total?" — you are fully set. Go save a life.":"");
+}
+renderChecks();
+
+/* ---------- iron foods ---------- */
+var FOODS=[["Dates & raisins","A small handful daily is the classic donor snack"],["Pomegranate","Iron plus vitamin C in one fruit"],["Spinach & leafy greens","Palak, methi, drumstick leaves — with lemon on top"],["Peanuts & sesame","Til and groundnuts: cheap, everywhere, iron-rich"],["Jaggery","Swap sugar for jaggery in tea and sweets"],["Ragi & bajra","Millet rotis and porridge beat polished rice for iron"]];
+$("#foodGrid").innerHTML=FOODS.map(function(f){return "<div class='food'><b>"+f[0]+"</b><span>"+f[1]+"</span></div>"}).join("");
+
+/* ---------- myth quiz ---------- */
+var MYTHS=[
+ ["Donating blood makes you weak for weeks.",false,"A myth. Your body replaces the fluid within about 24 hours and red cells over the following weeks. Most donors are back at work the same day."],
