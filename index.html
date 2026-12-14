@@ -592,3 +592,50 @@ $("#foodGrid").innerHTML=FOODS.map(function(f){return "<div class='food'><b>"+f[
 /* ---------- myth quiz ---------- */
 var MYTHS=[
  ["Donating blood makes you weak for weeks.",false,"A myth. Your body replaces the fluid within about 24 hours and red cells over the following weeks. Most donors are back at work the same day."],
+ ["One unit of blood can help up to three people.",true,"True. A unit is separated into red cells, plasma and platelets, and each part can go to a different patient."],
+ ["Vegetarians cannot donate blood.",false,"A myth. What matters is haemoglobin, not diet labels. Plenty of vegetarians donate — iron-rich food plus vitamin C does the job."],
+ ["You can catch an infection from donating blood.",false,"A myth. Needles and bags are sterile, single-use, and opened in front of you. Nothing ever flows back into you."],
+ ["O negative is the universal donor group.",true,"True for red cells — O- blood can be given to patients of any group, which is why it is stocked for emergencies."]];
+var mythIdx=0,mythScore=0,mythAnswered=false;
+function renderMyth(){
+  $("#mythCount").textContent="Myth "+(mythIdx+1)+" of "+MYTHS.length;
+  $("#mythText").textContent="“"+MYTHS[mythIdx][0]+"”";
+  $("#mythFeed").className="";$("#mythFeed").textContent="";
+  $("#mythScore").textContent="Score: "+mythScore+" of "+mythIdx+(state.mythBest?" · best "+state.mythBest+" of "+MYTHS.length:"");
+  mythAnswered=false;
+}
+function answerMyth(saidTrue){
+  if(mythAnswered){if(mythIdx<MYTHS.length-1){mythIdx++;renderMyth()}else{mythIdx=0;mythScore=0;renderMyth()}return}
+  mythAnswered=true;
+  var m=MYTHS[mythIdx],right=saidTrue===m[1];
+  if(right)mythScore++;
+  var f=$("#mythFeed");f.className="show";
+  f.innerHTML="<b>"+(right?"Correct. ":"Not quite. ")+"</b>"+m[2]+" <b>"+(mythIdx<MYTHS.length-1?"Tap either button for the next one.":"Tap either button to play again.")+"</b>";
+  if(mythIdx===MYTHS.length-1&&mythScore>state.mythBest){state.mythBest=mythScore;save()}
+  $("#mythScore").textContent="Score: "+mythScore+" of "+(mythIdx+1)+(state.mythBest?" · best "+state.mythBest+" of "+MYTHS.length:"");
+}
+$("#mythTrue").addEventListener("click",function(){answerMyth(true)});
+$("#mythFalse").addEventListener("click",function(){answerMyth(false)});
+renderMyth();
+
+/* ---------- guides ---------- */
+var GUIDES=[
+ ["What actually happens at a blood bank?","You register with a photo ID, answer health questions, and get a quick check: haemoglobin (finger prick), pulse, blood pressure, weight and temperature. Then you lie back, the needle goes in, and about 350 ml collects over 8 to 10 minutes while you squeeze a ball. Rest, snack, certificate — most people are done in 30 to 45 minutes."],
+ ["Why do they test my blood afterwards?","Every unit is screened for infections such as HIV, hepatitis B and C, syphilis and malaria before it is used. If anything shows up, the unit is discarded and you are informed confidentially — one more reason regular donors know their health well."],
+ ["What is the difference between whole blood, platelets and plasma?","Whole blood is the standard donation, later separated into parts. Platelet donation (apheresis) takes only platelets and returns the rest, so you can give every 2 weeks — vital for dengue and cancer patients. Plasma donation similarly returns red cells and suits AB donors especially well."],
+ ["I felt dizzy last time. Should I stop donating?","Usually not. Dizziness almost always comes from donating hungry, dehydrated, tired, or standing up too fast. Eat well, drink water before and after, tense your leg muscles during donation, and rest the full 15 minutes. Tell the staff — they will watch you more closely."],
+ ["Can I donate if I take regular medicines?","Often yes. Many common medicines (for blood pressure, thyroid, acidity) do not stop you donating, as long as the condition is controlled. Some — like certain acne or prostate medicines — do. Never guess: tell the centre exactly what you take."],
+ ["Where do I find a camp or blood bank near me?","The national e-RaktKosh portal (eraktkosh.in) lists licensed blood banks and current stock. Colleges, offices, resident associations and places of worship also run camps regularly — donating at a camp is usually faster and more fun than going alone."]];
+$("#guideList").innerHTML=GUIDES.map(function(g){return "<div class='guide'><button type='button'>"+g[0]+"<span aria-hidden='true'>+</span></button><div class='body'>"+g[1]+"</div></div>"}).join("");
+$$("#guideList .guide button").forEach(function(b){b.addEventListener("click",function(){var g=b.parentElement,open=g.classList.contains("open");$$("#guideList .guide").forEach(function(x){x.classList.remove("open");x.querySelector("span").textContent="+"});if(!open){g.classList.add("open");b.querySelector("span").textContent="–"}})});
+
+$("#eraseAll").addEventListener("click",function(){
+  if(this.dataset.arm){localStorage.removeItem(KEY);state=seed();save();renderGroups();renderCalc();renderDiary();renderChecks();answers.fill(-1);qIdx=0;renderQ();$("#verdict").className="verdict";this.textContent="Erase everything on this device";delete this.dataset.arm;toast("Everything erased. Fresh start.")}
+  else{this.dataset.arm="1";this.textContent="Tap again to erase diary, answers and ticks";setTimeout(function(){var b=$("#eraseAll");delete b.dataset.arm;b.textContent="Erase everything on this device"},3500)}
+});
+
+renderCalc();
+renderDiary();
+</script>
+</body>
+</html>
