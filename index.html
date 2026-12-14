@@ -268,3 +268,57 @@ footer{max-width:1180px;margin:auto;padding:10px 20px 60px;color:var(--muted);fo
 <div class="mid"><b id="ringBig">Ready</b><span id="ringSmall">your safe gap is complete</span></div>
 </div>
 <div id="nextDate"></div>
+<p id="nextMsg"></p>
+</div>
+</div>
+</section>
+
+<section class="card" id="diary">
+<div class="kicker">Step 4 · Donation diary</div>
+<h2>Every unit you have given</h2>
+<p class="helper">A simple record of your donations, saved only on this device. One unit can be separated into red cells, plasma and platelets — so it can help up to three people.</p>
+<div class="dstats">
+<div class="dstat"><b id="dUnits">2</b><span>units given</span></div>
+<div class="dstat"><b id="dLives">up to 6</b><span>people helped</span></div>
+<div class="dstat"><b id="dLast">—</b><span>days since last gift</span></div>
+</div>
+<div id="diaryList"></div>
+<div class="formgrid">
+<div><label class="lab" for="logDate">Date</label><input type="date" id="logDate"></div>
+<div><label class="lab" for="logType">Type</label><select id="logType"><option>Whole blood</option><option>Platelets</option><option>Plasma</option></select></div>
+<div><label class="lab" for="logPlace">Where (optional)</label><input type="text" id="logPlace" placeholder="e.g. College camp, Kozhikode" maxlength="60"></div>
+<button class="btn" id="logAdd" type="button">Add donation</button>
+</div>
+<div class="cta" style="margin-top:20px"><button class="btn soft small" id="copySummary" type="button">Copy my donor summary</button><button class="btn soft small" id="removeSamples" type="button">Remove sample entries</button></div>
+</section>
+
+<section class="card" id="dayof">
+<div class="kicker">Step 5 · Day-of guide</div>
+<h2>Before, during and after</h2>
+<p class="helper">Tick these off on donation day. Most people are in and out in about 30 to 45 minutes — the actual donation takes only 8 to 10 minutes.</p>
+<div class="cols3" id="checkCols"></div>
+<div class="progressline"><i id="checkBar" style="width:0%"></i></div>
+<p id="checkText" style="color:var(--muted);font-weight:600"></p>
+
+<h3 class="serif" style="font-size:26px;margin:30px 0 6px">Eat your way to a strong haemoglobin</h3>
+<p class="helper">Iron is what your body uses to rebuild red cells. Pair iron-rich food with vitamin C (lemon, amla, orange) and your body absorbs much more of it. Tea and coffee right after a meal do the opposite.</p>
+<img class="foodimg" src="donorkit-flatlay.webp" alt="Iron-rich foods: dates, pomegranate, spinach, peanuts, jaggery and beetroot juice" onerror="this.style.display='none'">
+<div class="foods" id="foodGrid"></div>
+
+<div class="myth">
+<div class="kicker">Myth or fact?</div>
+<h3 id="mythCount">Myth 1 of 5</h3>
+<p id="mythText"></p>
+<div class="chips"><button class="chip" id="mythTrue" type="button">That is true</button><button class="chip" id="mythFalse" type="button">That is a myth</button></div>
+<p id="mythFeed" aria-live="polite"></p>
+<p style="margin-top:14px;color:var(--muted);font-weight:600" id="mythScore"></p>
+</div>
+</section>
+
+<section class="card" id="guides">
+<div class="kicker">Plain-words guides</div>
+<h2>Good to know</h2>
+<p class="helper">Short answers to the things first-time donors ask most.</p>
+<div id="guideList"></div>
+<div class="cta" style="margin-top:18px"><button class="btn soft small" id="eraseAll" type="button">Erase everything on this device</button></div>
+</section>
