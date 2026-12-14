@@ -106,3 +106,57 @@ section.card h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:6px 0 8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{background:var(--paper2);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-weight:800;font-family:Fraunces,serif}
 .pill.hot{background:#fdeee7;border-color:#eda98f;color:var(--red2)}
+.note{margin-top:16px;background:var(--paper2);border-radius:14px;padding:14px 18px;font-size:14.5px}
+/* calculator */
+.calcgrid{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center}
+label.lab{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+label.lab:first-child{margin-top:0}
+input[type=date],input[type=text],select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 17px;font-weight:700;transition:.15s}
+.chip:hover{border-color:var(--red)}
+.chip.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ringwrap{text-align:center}
+.ring{width:210px;height:210px;margin:auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:20px}
+.ring .mid b{font-family:Fraunces,serif;font-size:34px;line-height:1}
+.ring .mid span{font-size:12.5px;color:var(--muted);font-weight:600}
+#nextDate{font-family:Fraunces,serif;font-weight:900;font-size:23px;margin-top:12px}
+#nextMsg{color:var(--muted);font-size:14.5px}
+/* diary */
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.dstat{background:var(--paper2);border-radius:18px;padding:18px;text-align:center}
+.dstat b{font-family:Fraunces,serif;font-size:34px;display:block;color:var(--red2)}
+.dstat span{font-size:13px;color:var(--muted);font-weight:600}
+.entry{display:flex;gap:16px;align-items:center;border:1px solid var(--line);background:#fffdf7;border-radius:18px;padding:16px 18px;margin-bottom:11px}
+.entry .bag{width:46px;height:56px;flex:none;border-radius:10px 10px 16px 16px;background:linear-gradient(180deg,#d94335,var(--red2));color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:13px;box-shadow:inset 0 -10px 16px rgba(0,0,0,.22)}
+.entry b{font-size:16.5px}
+.entry small{display:block;color:var(--muted)}
+.entry .del{margin-left:auto;background:none;border:0;color:var(--muted);font-size:20px;padding:6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:11px;align-items:end;margin-top:18px}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted)}
+/* checklist + foods + quiz */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.checkcol h3{font-size:19px;margin-bottom:12px}
+.check{display:flex;gap:11px;align-items:flex-start;background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer;text-align:left;width:100%}
+.check .box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--bronze);display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;margin-top:1px}
+.check.on .box{background:var(--ok);border-color:var(--ok)}
+.check.on .txt{text-decoration:line-through;color:var(--muted)}
+.check small{display:block;color:var(--muted)}
+.progressline{height:10px;background:var(--paper2);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.progressline i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px;transition:width .4s}
+.foodimg{border-radius:20px;height:250px;width:100%;object-fit:cover;margin:8px 0 18px;animation:kenburns 24s ease-in-out infinite alternate}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.food{border:1px solid var(--line);background:#fffdf7;border-radius:16px;padding:16px}
+.food b{display:block;font-family:Fraunces,serif;font-size:18px}
+.food span{color:var(--muted);font-size:13.5px}
+.myth{border:1.5px dashed var(--bronze);border-radius:20px;padding:22px;margin-top:24px;background:#fffdf7}
+.myth h3{font-size:22px;margin-bottom:6px}
+#mythText{font-size:18px;font-weight:600;margin:10px 0 16px}
+#mythFeed{margin-top:14px;font-size:15px;display:none}
+#mythFeed.show{display:block}
+/* guides */
+.guide{border:1px solid var(--line);border-radius:16px;margin-bottom:11px;background:#fffdf7;overflow:hidden}
+.guide button{width:100%;text-align:left;background:none;border:0;padding:17px 20px;font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;gap:14px}
+.guide .body{display:none;padding:0 20px 18px;color:#54402f}
