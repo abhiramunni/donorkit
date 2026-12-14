@@ -160,3 +160,57 @@ input[type=date],input[type=text],select{width:100%;padding:13px 15px;border:1.5
 .guide{border:1px solid var(--line);border-radius:16px;margin-bottom:11px;background:#fffdf7;overflow:hidden}
 .guide button{width:100%;text-align:left;background:none;border:0;padding:17px 20px;font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;gap:14px}
 .guide .body{display:none;padding:0 20px 18px;color:#54402f}
+.guide.open .body{display:block}
+footer{max-width:1180px;margin:auto;padding:10px 20px 60px;color:var(--muted);font-size:14px}
+.footcard{background:var(--ink);color:#f3e2cb;border-radius:24px;padding:28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.footcard h3{color:#fff;font-size:24px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:99px;font-weight:700;z-index:80;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#coach{position:fixed;inset:0;z-index:70;background:rgba(43,20,10,.55);display:none;place-items:center;padding:20px}
+#coach.show{display:grid}
+.coachcard{background:var(--card);border-radius:24px;padding:30px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.coachcard h3{font-size:27px;font-weight:900;margin-bottom:10px}
+.coachcard p{color:var(--muted)}
+.coachnav{display:flex;justify-content:space-between;margin-top:22px;align-items:center}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.rail{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}.rail h3{display:none}.rail a{flex:none}.rail small{display:none}.groups{grid-template-columns:repeat(4,1fr)}.split,.calcgrid,.cols3,.foods{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.dstats{grid-template-columns:repeat(3,1fr)}nav{display:none}section.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome to DonorKit">
+<svg class="drop" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 42a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#d94335"/><path d="M23 42a9 9 0 0 0 7 9" stroke="#ffb59d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div id="introTitle" class="serif" aria-label="DonorKit"></div>
+<p>One unit of blood can be split into up to three parts — and help up to three people.</p>
+<div class="bar"><i id="introBar"></i></div>
+<button id="skipIntro" type="button">Skip intro</button>
+</div>
+
+<header><div class="hwrap">
+<div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C32 4 12 28 12 42a20 20 0 0 0 40 0C52 28 32 4 32 4Z" fill="#b3271e"/><path d="M23 42a9 9 0 0 0 7 9" stroke="#f6c9a8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>DonorKit</div>
+<nav><a href="#ready">Am I ready?</a><a href="#group">My group</a><a href="#next">Next date</a><a href="#diary">Diary</a><a href="#dayof">Day-of guide</a></nav>
+</div></header>
+
+<div class="hero">
+<img class="bg" src="donorkit-hero.webp" alt="A smiling blood donor holding a red heart cushion at a donation camp" onerror="this.style.display='none'">
+<div class="hinner">
+<div class="eyebrow">Blood donation, made simple</div>
+<h1>Can I donate blood today?</h1>
+<p class="lead">Answer eight plain questions, see who your blood group can help, and find the exact date you can safely give again. Two minutes, no signup, nothing leaves your phone.</p>
+<div class="cta"><a class="btn" href="#ready">Check if I am ready</a><a class="btn ghost" href="#next">When can I give again?</a></div>
+<div class="stats">
+<div class="stat"><b id="statUnits">2</b><span>units you have given</span></div>
+<div class="stat"><b id="statLives">up to 6</b><span>people those units could help</span></div>
+<div class="stat"><b id="statNext">Ready</b><span>your next donation</span></div>
+</div>
+</div></div>
+
+<div class="wrap">
+<aside class="rail" aria-label="Steps">
+<h3>Your donor journey</h3>
+<a href="#ready" id="rail1"><span class="n">1</span><span>Am I ready?<small>8 quick questions</small></span></a>
+<a href="#group" id="rail2"><span class="n">2</span><span>Who can I help?<small>Your blood group</small></span></a>
+<a href="#next" id="rail3"><span class="n">3</span><span>When is next?<small>Safe gap calculator</small></span></a>
+<a href="#diary" id="rail4"><span class="n">4</span><span>My diary<small>Every unit counts</small></span></a>
+<a href="#dayof" id="rail5"><span class="n">5</span><span>Day-of guide<small>Before, during, after</small></span></a>
+</aside>
+<main>
